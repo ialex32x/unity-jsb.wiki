@@ -11,3 +11,8 @@ static void foo(out int x, out in y)
 let { x, y } = foo();
 assert(x == 1);
 ```
+
+# Delegate 的处理
+```cs
+
+```
