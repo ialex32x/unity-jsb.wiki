@@ -3,8 +3,10 @@
 * [ ] mobile platform build: ios
 * [ ] 静态绑定和反射绑定对重载的处理顺序可能不同
 * [ ] 静态绑定和反射绑定对参数类型的判断可能不同
+* [ ] hotfix 目标类型收集流程完善 
 * [ ] hotfix 注入 Property
 * [ ] hotfix after
+* [ ] hotfix catch
 * [ ] 可以安全的保留 ScriptValue 对象引用
 * [ ] 整理 Examples
 * [ ] ATOM_GET_STR_BUF_SIZE
