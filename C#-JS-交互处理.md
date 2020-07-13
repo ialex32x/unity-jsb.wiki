@@ -21,7 +21,26 @@ let o = foo(1, 2);
 print(o.x);
 ```
 
-# Delegate 的处理
+# Delegate 交互
 ```cs
 
+```
+
+# Event 交互
+event 字段会在 JS 生成对应的 on/off 操作对象
+```cs
+class Foo {
+  event Action onEvent;
+  static event Action onStaticEvent;
+}
+```
+```ts
+let foo = new Foo();
+foo.onEvent.on(() => print("invoke"));
+
+function handler() {
+  print("invoke");
+}
+Foo.onStaticEvent.on(handler);  // 监听事件
+Foo.onStaticEvent.off(handler); // 解除监听
 ```
