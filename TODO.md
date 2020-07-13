@@ -10,6 +10,8 @@
 * [ ] 可以安全的保留 ScriptValue 对象引用
 * [ ] 整理 Examples
 * [ ] ATOM_GET_STR_BUF_SIZE
+* [X] 非静态 event field 导出
+* [X] 静态 event field 导出
 * [X] console.* 基本的兼容性 
 * [X] commonjs 模块 基本的兼容性 
 * [X] 支持 timer (setTimeout/setInterval)
