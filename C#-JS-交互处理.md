@@ -44,3 +44,7 @@ function handler() {
 Foo.onStaticEvent.on(handler);  // 监听事件
 Foo.onStaticEvent.off(handler); // 解除监听
 ```
+
+# Nullable<T> 处理
+* 可空类型对应 ```jsb.Nullable<T>``` (实际等价于非空类型声明)
+
