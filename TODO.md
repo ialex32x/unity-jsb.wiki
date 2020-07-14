@@ -1,4 +1,6 @@
 # TODO
+* [ ] XMLHttpRequest 基本的兼容性
+* [ ] document.createElement("script") 基本的兼容性
 * [ ] event dispatcher
 * [ ] mobile platform build: ios
 * [ ] 静态绑定和反射绑定对重载的处理顺序可能不同
