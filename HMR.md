@@ -1,10 +1,11 @@
 
 > 需要处理的兼容性问题
 
-# DOM: document
+# DOM
 * document.createElement("script") 
 * document.head.appendChild(script)
-
+* location
+* iframe
 
 ```js
 /******/ 	function hotDownloadUpdateChunk(chunkId) {
@@ -68,3 +69,4 @@
 /******/ 		});
 /******/ 	}
 ```
+
