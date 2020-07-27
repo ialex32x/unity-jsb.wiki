@@ -9,6 +9,7 @@
 * [ ] hotfix 注入 Property
 * [ ] hotfix after
 * [ ] hotfix catch
+* [ ] hotfix 支持调用基类方法
 * [ ] 可以安全的保留 ScriptValue 对象引用
 * [ ] 整理 Examples
 * [ ] ATOM_GET_STR_BUF_SIZE
