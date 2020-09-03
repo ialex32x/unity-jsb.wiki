@@ -10,9 +10,9 @@
 * [ ] hotfix after
 * [ ] hotfix catch
 * [ ] hotfix 支持调用基类方法
-* [ ] 可以安全的保留 ScriptValue 对象引用
+* [X] 可以安全的保留 ScriptValue 对象引用
 * [ ] 整理 Examples
-* [ ] ATOM_GET_STR_BUF_SIZE
+* [X] ATOM_GET_STR_BUF_SIZE
 * [X] 非静态 event field 导出
 * [X] 静态 event field 导出
 * [X] console.* 基本的兼容性 
@@ -35,5 +35,5 @@
 * [X] wiki doc 创建
 
 # 待定
-* [ ] Worker API
+* [X] Worker API
 * [ ] WebAssembly build
