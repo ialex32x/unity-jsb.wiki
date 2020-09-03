@@ -38,6 +38,16 @@ JSValueConst JS_GetActiveFunction(JSContext *ctx) { }
 
 ```c
 // quickjs.c
+// make js_string_compare extern 
+
+/* return < 0, 0 or > 0 */
+int js_string_compare(JSContext *ctx,
+                             const JSString *p1, const JSString *p2)
+
+```
+
+```c
+// quickjs.c
 // add #elif defined(__ANDROID__)
 // change to 'return 0;'
 
