@@ -14,3 +14,4 @@ Welcome to the unity-jsb wiki!
 * [性能测试](性能测试)
 * [编译选项](编译选项)
 * [委托与事件](委托与事件)
+* [Promise](Promise)
