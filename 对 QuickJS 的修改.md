@@ -63,9 +63,36 @@ static inline size_t js_def_malloc_usable_size(void *ptr)
 }
 ```
 
+```c
+
+static const JSMallocFunctions def_malloc_funcs = {
+    js_def_malloc,
+    js_def_free,
+    js_def_realloc,
+#if defined(__APPLE__)
+    malloc_size,
+#elif defined(_WIN32)
+    (size_t (*)(const void *))_msize,
+#elif defined(EMSCRIPTEN)
+    NULL,
+#elif defined(__ANDROID__)
+    NULL, 
+#elif defined(__linux__)
+    (size_t (*)(const void *))malloc_usable_size,
+#else
+    /* change this to `NULL,` if compilation fails */
+    malloc_usable_size,
+#endif
+};
+
+```
+
 # clock_gettime (for ios)
 > See [stackoverflow](https://stackoverflow.com/questions/5167269/clock-gettime-alternative-in-mac-os-x)
 ```c
+// quickjs.c
+// insert before static int JS_InitAtoms(JSRuntime *rt)
+
 #if defined(__APPLE__)
 // not best solution
 #include <mach/mach_time.h>
@@ -96,6 +123,7 @@ x[20] = 1;
 > See [MDN TypedArray - Property access](https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/TypedArray)
 
 ```c
+// quickjs.c
 // in JS_SetPropertyInternal()
 // ...
     typed_array_oob:
@@ -140,4 +168,48 @@ ta_out_of_bound:
 #if defined(JSB_DEF_LOG2)
 static double log2(double v) { return log(v) / log(2.0); }
 #endif
+```
+
+# JSB_ThrowError
+用于在 C# 中产生字符串, 绕过 vsprintf
+
+```c
+// quickjs.c
+
+static JSValue JSB_ThrowError2(JSContext *ctx, JSErrorEnum error_num,
+                              const char *buf, size_t buf_len, BOOL add_backtrace)
+{
+    JSValue obj, ret;
+
+    obj = JS_NewObjectProtoClass(ctx, ctx->native_error_proto[error_num],
+                                 JS_CLASS_ERROR);
+    if (unlikely(JS_IsException(obj))) {
+        /* out of memory: throw JS_NULL to avoid recursing */
+        obj = JS_NULL;
+    } else {
+        JS_DefinePropertyValue(ctx, obj, JS_ATOM_message,
+                               JS_NewStringLen(ctx, buf, buf_len),
+                               JS_PROP_WRITABLE | JS_PROP_CONFIGURABLE);
+    }
+    if (add_backtrace) {
+        build_backtrace(ctx, obj, NULL, 0, 0);
+    }
+    ret = JS_Throw(ctx, obj);
+    return ret;
+}
+
+JSValue JSB_ThrowError(JSContext *ctx, const char *buf, size_t buf_len)
+{
+    JSRuntime *rt = ctx->rt;
+    JSStackFrame *sf;
+    BOOL add_backtrace;
+
+    /* the backtrace is added later if called from a bytecode function */
+    sf = rt->current_stack_frame;
+    add_backtrace = !rt->in_out_of_memory &&
+        (!sf || (JS_GetFunctionBytecode(sf->cur_func) == NULL));
+    return JSB_ThrowError2(ctx, JS_INTERNAL_ERROR, buf, buf_len, add_backtrace);
+}
+
+
 ```
