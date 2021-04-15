@@ -1,3 +1,10 @@
+# 在32位平台禁止 JS_NAN_BOXING
+```c
+// quickjs.h
+#ifndef JS_PTR64
+// #define JS_NAN_BOXING
+#endif
+```
 
 # Disable stack check
 > 因为部分平台的行为不正确
